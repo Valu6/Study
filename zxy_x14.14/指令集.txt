@@ -1,0 +1,36 @@
+*************************连接手机热点  连接阿里云******************
+温室大棚调控系统
+
+{
+  "ProductKey": "k1rtyg8fZDi",
+  "DeviceName": "YJC_WSDP",
+  "DeviceSecret": "1632d5349dfb48842af052b9f1a0210c"
+}
+
+{
+"clientId":"k1rtyg8fZDi.YJC_WSDP|securemode=2,signmethod=hmacsha256,timestamp=1755071717630|",
+"username":"YJC_WSDP&k1rtyg8fZDi",
+"mqttHostUrl":"iot-06z00i1m14n5fcf.mqtt.iothub.aliyuncs.com",
+"passwd":"202c605ee14313260560da6de628b4f0e4ff3161411eff6698287ad66b1fe93b",
+"port":1883
+}
+
+
+1.  AT                                 //测试连接
+2.  AT+CWMODE=1                        //设置模块为STA模式：
+3.  AT+RST                             //重启
+4.  AT+CWJAP="iPhone","12345678"     //连接手机WIFI
+5.  AT+CIPSNTPCFG=1,8,"ntp1.aliyun.com" //连接阿里云域名
+6.  AT+MQTTUSERCFG=0,1,"1","YJC_WSDP&k1rtyg8fZDi","202c605ee14313260560da6de628b4f0e4ff3161411eff6698287ad66b1fe93b",0,0,"" //用户信息配置
+7.  AT+MQTTCLIENTID=0,"k1rtyg8fZDi.YJC_WSDP|securemode=2\,signmethod=hmacsha256\,timestamp=1755071717630|"                  //用户信息配置
+
+8.  AT+MQTTCONN=0,"k1rtyg8fZDi.iot-as-mqtt.cn-shanghai.aliyuncs.com",1883,1                                               //连接服务器
+9.  AT+MQTTSUB=0,"/sys/k1rtyg8fZDi/YJC_WSDP/thing/service/property/set",1                                                   //订阅属性设置
+10. AT+MQTTPUB=0,"/sys/k1rtyg8fZDi/YJC_WSDP/thing/event/property/post","{\"params\":{\"temperature\":20.8}}",1,0            //上传温度数据
+11. AT+MQTTPUB=0,"/sys/k1rtyg8fZDi/YJC_WSDP/thing/event/property/post","{\"params\":{\"Humidity\":80.8}}",1,0                 //上传湿度数据
+12. AT+MQTTPUB=0,"/sys/k1rtyg8fZDi/YJC_WSDP/thing/event/property/post","{\"params\":{\"waterpump\":1}}",1,0                  //上传水泵状态 “1”：开启，“0”：关闭
+13. AT+MQTTPUB=0,"/sys/k1rtyg8fZDi/YJC_WSDP/thing/event/property/post","{\"params\":{\"fan\":1}}",1,0                               //上传风扇状态   “1”：开启，“0”：关闭
+14. AT+MQTTPUB=0,"/sys/k1rtyg8fZDi/YJC_WSDP/thing/event/property/post","{\"params\":{\"LightSwitch\":1}}",1,0                  //上传补光灯状态“1”：开启，“0”：关闭
+15. AT+MQTTPUB=0,"/sys/k1rtyg8fZDi/YJC_WSDP/thing/event/property/post","{\"params\":{\"mlux\":3400}}",1,0                      //上传光照度数据  
+16. AT+MQTTPUB=0,"/sys/k1rtyg8fZDi/YJC_WSDP/thing/event/property/post","{\"params\":{\"co2\":3400}}",1,0                        //上传二氧化碳数据
+17. AT+MQTTPUB=0,"/sys/k1rtyg8fZDi/YJC_WSDP/thing/event/property/post","{\"params\":{\"soilHumidity\":3400}}",1,0          //上传土壤湿度数据
